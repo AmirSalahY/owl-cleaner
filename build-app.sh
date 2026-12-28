@@ -288,15 +288,15 @@ PROTO
 cp -R lib "$app/Contents/Resources/server/"
 
   echo "==> bundling node runtime ($arch)"
+  local n_arm="" n_x64="" node_bin=""
   case "$arch" in
     universal)
-      local n_arm n_x64
       n_arm="$(fetch_node darwin-arm64)"
       n_x64="$(fetch_node darwin-x64)"
       lipo -create "$n_arm" "$n_x64" -output "$app/Contents/Resources/node"
       ;;
     arm64|x64)
-      local node_bin; node_bin="$(portable_node_or_empty)"
+      node_bin="$(portable_node_or_empty)"
       if [ -z "$node_bin" ]; then
         [ "$arch" = arm64 ] && node_bin="$(fetch_node darwin-arm64)" || node_bin="$(fetch_node darwin-x64)"
       fi
@@ -304,6 +304,13 @@ cp -R lib "$app/Contents/Resources/server/"
       ;;
   esac
   chmod 755 "$app/Contents/Resources/node"
+  # Node's license has to travel with every copy of the runtime.
+  local node_license="$(dirname "${n_arm:-$node_bin}")/../LICENSE"
+  if [ ! -f "$node_license" ]; then
+    echo "error: no Node.js LICENSE next to the bundled runtime ($node_license)" >&2
+    exit 1
+  fi
+  cp "$node_license" "$app/Contents/Resources/node-LICENSE.txt"
   echo "    node slices: $(lipo -archs "$app/Contents/Resources/node")"
   echo "    app  slices: $(lipo -archs "$app/Contents/MacOS/Owl Cleaner")"
 
