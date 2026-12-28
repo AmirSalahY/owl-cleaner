@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key>                 <string>Owl Cleaner</string>
+  <key>CFBundleDisplayName</key>          <string>Owl Cleaner</string>
+  <key>CFBundleIdentifier</key>           <string>com.owlcleaner.owl-cleaner</string>
+  <key>CFBundleExecutable</key>           <string>Owl Cleaner</string>
+  <key>CFBundleIconFile</key>             <string>AppIcon</string>
+  <key>CFBundlePackageType</key>          <string>APPL</string>
+  <key>CFBundleShortVersionString</key>   <string>@VERSION@</string>
+  <key>CFBundleVersion</key>              <string>@VERSION@</string>
+  <!-- 13.0, not 12.0: the wrapper links AppIntents (Shortcuts actions), which
+       is unavailable on Monterey. Claiming 12.0 here would let it install on a
+       system where the binary cannot load. -->
+  <key>LSMinimumSystemVersion</key>       <string>13.0</string>
+  <key>LSApplicationCategoryType</key>    <string>public.app-category.utilities</string>
+  <!-- Menu bar resident: no Dock icon and no launch bounce by default. The app
+       promotes itself to .regular whenever the main window is on screen (see
+       setDockVisible in main.swift) so the window still gets a Dock icon and an
+       app menu while it's open, then drops back to .accessory once it closes. -->
+  <key>LSUIElement</key>                  <true/>
+  <key>NSHumanReadableCopyright</key>     <string>Open source (MIT)</string>
+  <key>NSHighResolutionCapable</key>      <true/>
+  <!-- Shortcuts discovers the actions from Metadata.appintents, but macOS also
+       wants the intent activity types declared here to route a run request to
+       a running instance. -->
+  <key>NSUserActivityTypes</key>
+  <array>
+    <string>GetChargeLimitIntent</string>
+    <string>GetBatteryChargeIntent</string>
+  </array>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsLocalNetworking</key>    <true/>
+  </dict>
+</dict>
+</plist>
