@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="token" content="__TOKEN__" />
+    <title>Owl Cleaner</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b9dff' stroke-width='2'><circle cx='12' cy='12' r='8.5'/><circle cx='12' cy='12' r='2.6'/></svg>"
+    />
+  </head>
+  <body>
+    <!-- Monochrome icon set. Everything inherits currentColor, so icons recolour
+     with the theme and with each category's accent. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="3.2" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <symbol id="i-disk" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.5" />
+          <circle cx="12" cy="12" r="2.6" />
+        </symbol>
+        <symbol id="i-clean" viewBox="0 0 24 24">
+          <path d="M11 3l1.7 4.3L17 9l-4.3 1.7L11 15l-1.7-4.3L5 9l4.3-1.7z" />
+          <path d="M18 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" />
+        </symbol>
+        <symbol id="i-box" viewBox="0 0 24 24">
+          <path
+            d="M21 8v8a2 2 0 0 1-1 1.7l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.7l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8z"
+          />
+          <path d="M3.3 7L12 12l8.7-5M12 22V12" />
+        </symbol>
+        <symbol id="i-chip" viewBox="0 0 24 24">
+          <rect x="7" y="7" width="10" height="10" rx="2.5" />
+          <path
+            d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"
+          />
+        </symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24">
+          <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+        </symbol>
+        <symbol id="i-act" viewBox="0 0 24 24">
+          <path d="M22 12h-4l-3 8L9 4l-3 8H2" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 7.5v5l3.4 2" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="6.6" />
+          <path d="M20 20l-3.6-3.6" />
+        </symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24">
+          <path d="M9 6l6 6-6 6" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+          <path
+            d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6.5 7l1 13h9l1-13"
+          />
+        </symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24">
+          <path
+            d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+          />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="12" height="12" rx="2.5" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24">
+          <path d="M12 2l9 5-9 5-9-5z" />
+          <path d="M3 12l9 5 9-5M3 17l9 5 9-5" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+          <path d="M12 3l9.5 17h-19z" />
+          <path d="M12 10v4M12 17.2v.1" />
+        </symbol>
+        <symbol id="i-recycle" viewBox="0 0 24 24">
+          <path
+            d="M7 19H5a2 2 0 0 1-1.7-3l2-3.4M12 4l1.8 3M17 19h2a2 2 0 0 0 1.7-3l-4.7-8a2 2 0 0 0-3.4 0l-1 1.7"
+          />
+          <path d="M10 22l-3-3 3-3M6.5 9.6L4.8 5.9 8.5 4.2M20 12l-1 4-4-1" />
+        </symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24">
+          <path d="M20.5 13a8.5 8.5 0 1 1-2.3-7.2" />
+          <path d="M21 3v6h-6" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="M20 6L9 17l-5-5" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+          <path d="M3 10.5L12 3l9 7.5" />
+          <path d="M5.5 9.5V20h13V9.5" />
+        </symbol>
+        <symbol id="i-db" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="6" rx="8" ry="3" />
+          <path
+            d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"
+          />
+        </symbol>
+        <symbol id="i-ghost" viewBox="0 0 24 24">
+          <path
+            d="M5 21V10a7 7 0 0 1 14 0v11l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2z"
+          />
+          <path d="M9.5 10v.1M14.5 10v.1" />
+        </symbol>
+        <symbol id="i-hammer" viewBox="0 0 24 24">
+          <path d="M14 5l5 5-2.5 2.5-5-5z" />
+          <path d="M11.5 7.5L3 16v5h5l8.5-8.5" />
+        </symbol>
+        <symbol id="i-bot" viewBox="0 0 24 24">
+          <rect x="4" y="8" width="16" height="12" rx="3" />
+          <path d="M9 13v.1M15 13v.1M8 8L6.5 4M16 8l1.5-4" />
+        </symbol>
+        <symbol id="i-feather" viewBox="0 0 24 24">
+          <path d="M20 4a7 7 0 0 0-10 0l-6 6v8h8l6-6a7 7 0 0 0 2-8z" />
+          <path d="M4 20L14 10" />
+        </symbol>
+        <symbol id="i-hex" viewBox="0 0 24 24">
+          <path d="M12 2.5l8 4.6v9.8l-8 4.6-8-4.6V7.1z" />
+        </symbol>
+        <symbol id="i-code" viewBox="0 0 24 24">
+          <path d="M9 17l-5-5 5-5M15 7l5 5-5 5" />
+        </symbol>
+        <symbol id="i-cog" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3.2" />
+          <path
+            d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.5 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 14H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 7.5l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 3.6V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.5 1.5l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"
+          />
+        </symbol>
+        <symbol id="i-game" viewBox="0 0 24 24">
+          <rect x="2" y="7" width="20" height="11" rx="4" />
+          <path d="M7 11v3M5.5 12.5h3M15.5 12h.1M18 14h.1" />
+        </symbol>
+        <symbol id="i-ship" viewBox="0 0 24 24">
+          <rect x="3" y="10" width="4" height="4" />
+          <rect x="8" y="10" width="4" height="4" />
+          <rect x="13" y="10" width="4" height="4" />
+          <rect x="8" y="6" width="4" height="4" />
+          <path d="M2 16c2 3 6 4 10 4s9-2 10-6c-2-1-4-.5-5 0" />
+        </symbol>
+        <symbol id="i-laptop" viewBox="0 0 24 24">
+          <rect x="4" y="5" width="16" height="11" rx="2" />
+          <path d="M2 20h20" />
+        </symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z" />
+        </symbol>
+        <symbol id="i-msg" viewBox="0 0 24 24">
+          <path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.5-4.5A8 8 0 1 1 21 12z" />
+        </symbol>
+        <symbol id="i-brain" viewBox="0 0 24 24">
+          <path
+            d="M9.5 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5.2A3 3 0 0 0 6 17a3 3 0 0 0 3.5 3z"
+          />
+          <path
+            d="M14.5 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5.2A3 3 0 0 1 18 17a3 3 0 0 1-3.5 3z"
+          />
+          <path d="M12 3v18" />
+        </symbol>
+        <symbol id="i-whale" viewBox="0 0 24 24">
+          <path
+            d="M3 13c0-3 2-6 6-6 4 0 5 3 8 3 2 0 3-1 4-2v5a7 7 0 0 1-7 7H9a6 6 0 0 1-6-6z"
+          />
+          <path d="M8 10v.1" />
+        </symbol>
+        <symbol id="i-dna" viewBox="0 0 24 24">
+          <path
+            d="M6 3c0 6 12 6 12 12M18 3c0 6-12 6-12 12M6 21c0-2 12-2 12 0M7 6h10M8 17h8"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="app">
+      <!-- ═══════════════ SIDEBAR ═══════════════ -->
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="mark"
+            ><svg class="i i-lg"><use href="#i-disk" /></svg
+          ></span>
+          <span class="bn">Owl Cleaner</span>
+          <span class="ver muted" id="app-version"></span>
+          <button
+            class="icon-btn fda-lock"
+            id="fda-lock"
+            hidden
+            title="Full Disk Access not granted — click for setup steps"
+          >
+            <svg class="i"><use href="#i-lock" /></svg>
+          </button>
+        </div>
+
+        <!-- the disk: the product's core question, at a size that answers it -->
+        <div class="disk">
+          <div class="dial" id="dial">
+            <svg viewBox="0 0 200 200">
+              <circle class="track" cx="100" cy="100" r="80" />
+              <g id="ringwrap"><g id="segs"></g></g>
+              <circle
+                id="sweep"
+                cx="100"
+                cy="100"
+                r="80"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-width="13"
+                stroke-linecap="round"
+                stroke-dasharray="26 476"
+              />
+            </svg>
+            <div class="dial-mid">
+              <div class="dial-v num" id="dial-value">—</div>
+              <div class="dial-l" id="dial-label">ready to scan</div>
+            </div>
+          </div>
+          <div class="legend" id="legend"></div>
+          <div class="disk-label muted num" id="disk-label"></div>
+        </div>
+
+        <nav class="nav" id="nav">
+          <span class="nav-pill" id="nav-pill"></span>
+          <button class="nav-item" data-nav="overview">
+            <svg class="i"><use href="#i-clean" /></svg>Cleanup<span
+              class="n num"
+              id="nav-total"
+            ></span>
+          </button>
+          <button class="nav-item" data-nav="uninstall">
+            <svg class="i"><use href="#i-box" /></svg>Uninstaller
+          </button>
+          <div class="sep"></div>
+          <button class="nav-item" data-nav="memory">
+            <svg class="i"><use href="#i-chip" /></svg>Memory
+          </button>
+          <button class="nav-item" data-nav="perf">
+            <svg class="i"><use href="#i-zap" /></svg>Performance
+          </button>
+          <button class="nav-item" data-nav="status">
+            <svg class="i"><use href="#i-act" /></svg>Status
+          </button>
+          <button class="nav-item" data-nav="battery">
+            <svg class="i"><use href="#i-zap" /></svg>Battery
+          </button>
+          <button class="nav-item" data-nav="history">
+            <svg class="i"><use href="#i-clock" /></svg>History
+          </button>
+          <button class="nav-item" data-nav="settings">
+            <svg class="i"><use href="#i-cog" /></svg>Settings
+          </button>
+        </nav>
+
+        <div class="menu-stats" id="menu-stats">
+          <span class="ms-item" title="CPU usage"
+            ><svg class="i"><use href="#i-chip" /></svg
+            ><span class="num" id="ms-cpu">—</span></span
+          >
+          <span class="ms-item" title="Network throughput"
+            ><svg class="i"><use href="#i-globe" /></svg
+            ><span class="num" id="ms-net">—</span></span
+          >
+        </div>
+
+        <div class="foot">
+          <svg class="i"><use href="#i-recycle" /></svg>
+          <span class="v num" id="reclaimed">0 B</span>
+          <span class="muted fl">freed</span>
+        </div>
+      </aside>
+
+      <!-- ═══════════════ MAIN ═══════════════ -->
+      <main>
+        <div class="progress-row" id="progress-row" hidden>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-text">
+            <span id="progress-count" class="num">0 / 0</span>
+            <span class="walk-dir" id="walk-dir"></span>
+          </div>
+        </div>
+
+        <div class="onboard glass" id="fda-card" hidden>
+          <div class="onboard-head">
+            <span class="onboard-icon"
+              ><svg class="i i-xl"><use href="#i-lock" /></svg
+            ></span>
+            <div class="onboard-title">
+              <b>Unlock full scanning with Full Disk Access</b>
+              <div class="muted">
+                Safari cache, Mail, device backups and parts of System Data are
+                invisible without it. macOS cannot prompt for this permission —
+                it takes three quick steps:
+              </div>
+            </div>
+            <button class="icon-btn" id="fda-dismiss" title="Dismiss">
+              <svg class="i"><use href="#i-x" /></svg>
+            </button>
+          </div>
+          <ol class="onboard-steps">
+            <li>
+              <button class="btn" id="fda-open">
+                Open Full Disk Access settings
+              </button>
+            </li>
+            <li>
+              Turn on <b id="fda-target">your terminal app</b> in the list (add
+              it with “+” if missing)
+            </li>
+            <li>
+              Watch this flip:
+              <span class="fda-pill waiting" id="fda-pill"
+                ><span class="spinner"></span> waiting for permission…</span
+              >
+              <span class="muted" id="fda-hint"
+                >If it stays orange after enabling, quit &amp; relaunch, then
+                rescan.</span
+              >
+            </li>
+          </ol>
+        </div>
+
+        <!-- idle -->
+        <section id="hero">
+          <div class="hero">
+            <h2>Nothing hides from the Owl.</h2>
+            <p>
+              Developer caches, build artifacts, duplicates, large files and
+              installers — classified by how safe they are to remove. Nothing is
+              deleted unless you say so.
+            </p>
+            <span class="cta"
+              ><button class="btn btn-primary btn-lg" id="hero-scan">
+                <svg class="i i-lg"><use href="#i-clean" /></svg>Scan this Mac
+              </button></span
+            >
+          </div>
+        </section>
+
+        <!-- overview -->
+        <section id="overview" hidden>
+          <div class="head">
+            <div>
+              <h1>Cleanup</h1>
+              <div class="sub num" id="scan-meta"></div>
+            </div>
+            <div class="grow"></div>
+            <div class="field">
+              <svg class="i"><use href="#i-search" /></svg>
+              <input
+                type="search"
+                id="search"
+                placeholder="Filter…"
+                autocomplete="off"
+              />
+            </div>
+            <button class="btn btn-primary" id="scan-btn">
+              <svg class="i"><use href="#i-refresh" /></svg
+              ><span class="btn-label">Start Scan</span>
+            </button>
+          </div>
+
+          <div class="controls" id="controls" hidden>
+            <div class="chips" id="safety-chips">
+              <button class="chip" data-safety="safe">
+                <span class="dot dot-safe"></span>safe <b class="num"></b>
+              </button>
+              <button class="chip" data-safety="caution">
+                <span class="dot dot-caution"></span>caution <b class="num"></b>
+              </button>
+              <button class="chip" data-safety="risky">
+                <span class="dot dot-risky"></span>risky <b class="num"></b>
+              </button>
+            </div>
+            <div class="grow"></div>
+            <select id="min-size" aria-label="Minimum size">
+              <option value="0">All sizes</option>
+              <option value="1048576">≥ 1 MB</option>
+              <option value="10485760" selected>≥ 10 MB</option>
+              <option value="104857600">≥ 100 MB</option>
+              <option value="1073741824">≥ 1 GB</option>
+            </select>
+            <select id="sort" aria-label="Sort items">
+              <option value="size" selected>Sort: size</option>
+              <option value="name">Sort: name</option>
+              <option value="files">Sort: files</option>
+              <option value="age">Sort: oldest</option>
+            </select>
+            <button class="btn" id="select-safe">
+              <svg class="i"><use href="#i-check" /></svg
+              ><span class="btn-label">Select all safe</span>
+            </button>
+            <button class="btn btn-primary" id="clean-selected-top" disabled>
+              <svg class="i"><use href="#i-trash" /></svg
+              ><span class="btn-label">Clean selected</span>
+            </button>
+            <button class="btn btn-ghost" id="select-none">Clear</button>
+          </div>
+
+          <div class="glass list" id="cards"></div>
+
+          <section class="commands" id="commands" hidden>
+            <h2>Suggested terminal commands</h2>
+            <p class="muted">
+              These are cleaned best with their own tools — copy and run in your
+              terminal.
+            </p>
+            <div class="cmd-grid" id="cmd-grid"></div>
+          </section>
+        </section>
+
+        <!-- detail -->
+        <section id="detail" hidden>
+          <div class="head">
+            <button class="btn btn-ghost" id="detail-back">
+              <svg class="i flip"><use href="#i-chev" /></svg>Cleanup
+            </button>
+            <div class="grow"></div>
+            <button class="btn" id="detail-safe">
+              <svg class="i"><use href="#i-check" /></svg
+              ><span class="btn-label">Select all safe</span>
+            </button>
+            <button class="btn btn-primary" id="detail-clean-selected" disabled>
+              <svg class="i"><use href="#i-trash" /></svg
+              ><span class="btn-label">Clean selected</span>
+            </button>
+          </div>
+          <div id="groups"></div>
+        </section>
+
+        <!-- ── tools, now peers in the sidebar rather than a separate mode ── -->
+        <section class="tool-pane" id="pane-memory" hidden>
+          <div class="head">
+            <div>
+              <h1>Memory</h1>
+              <div class="sub">Physical memory in use right now</div>
+            </div>
+            <div class="grow"></div>
+            <button class="btn" id="mem-refresh">
+              <svg class="i"><use href="#i-refresh" /></svg>Refresh
+            </button>
+            <button class="btn btn-danger" id="mem-purge">
+              Free inactive memory
+            </button>
+          </div>
+          <div class="glass catbar-wrap">
+            <div class="catbar" id="mem-bar"></div>
+            <div class="catbar-legend" id="mem-legend"></div>
+          </div>
+          <p class="muted mem-caveat">
+            "Free RAM" isn't really a meaningful number on macOS — unused memory
+            gets filled with disk cache automatically, which speeds things up,
+            and macOS purges it on its own the moment an app actually needs the
+            space. Running <code>purge</code> forces that eviction right now; it
+            can make things feel slower for a bit afterward while caches refill,
+            with no lasting benefit. Quitting a specific memory-hungry app below
+            is usually the better move. <code>purge</code> requires admin rights
+            — clicking the button will prompt for your Mac password (or Touch
+            ID).
+          </p>
+          <h3>Top memory use</h3>
+          <div class="glass modal-list" id="mem-list"></div>
+        </section>
+
+        <section class="tool-pane" id="pane-uninstall" hidden>
+          <div class="head">
+            <div>
+              <h1>Uninstaller</h1>
+              <div class="sub">
+                Removes an app plus every leftover it left behind
+              </div>
+            </div>
+            <div class="grow"></div>
+            <div class="field">
+              <svg class="i"><use href="#i-search" /></svg>
+              <input
+                type="search"
+                id="app-search"
+                placeholder="Filter apps…"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+          <div class="glass list" id="app-list"></div>
+        </section>
+
+        <section class="tool-pane" id="pane-perf" hidden>
+          <div class="head">
+            <div>
+              <h1>Performance</h1>
+              <div class="sub">
+                What starts up with your Mac, and routine maintenance
+              </div>
+            </div>
+          </div>
+          <h3>Login Items</h3>
+          <p class="muted">Apps that launch automatically when you log in.</p>
+          <div class="glass list" id="li-list"></div>
+
+          <h3>Launch Agents (background helpers)</h3>
+          <p class="muted">
+            Per-user background processes that start at login. Disabling keeps
+            the file — nothing is deleted, and you can re-enable anytime.
+          </p>
+          <div class="glass list" id="la-list"></div>
+
+          <h3>Maintenance</h3>
+          <div class="glass cmd-card cmd-card-single">
+            <span class="ic"
+              ><svg class="i i-lg"><use href="#i-globe" /></svg
+            ></span>
+            <span class="cmd-card-body">
+              <span class="c-title">Reset network services</span>
+              <span class="c-desc"
+                >Flushes the DNS cache and restarts mDNSResponder — fixes stale
+                DNS after switching networks or VPNs. Requires admin.</span
+              >
+            </span>
+            <button class="btn" id="run-network">Run</button>
+          </div>
+        </section>
+
+        <section class="tool-pane" id="pane-status" hidden>
+          <div class="head">
+            <div>
+              <h1>Status</h1>
+              <div class="sub">Live · updates every 2 seconds</div>
+            </div>
+          </div>
+          <div class="status-grid">
+            <div class="glass status-card">
+              <div class="s-title">CPU</div>
+              <div class="s-value num" id="st-cpu">—</div>
+              <div class="s-bar-wrap">
+                <div class="s-bar" id="st-cpu-bar"></div>
+              </div>
+            </div>
+            <div class="glass status-card">
+              <div class="s-title">Memory</div>
+              <div class="s-value num" id="st-mem">—</div>
+              <div class="s-bar-wrap">
+                <div class="s-bar" id="st-mem-bar"></div>
+              </div>
+            </div>
+            <div class="glass status-card">
+              <div class="s-title">Disk</div>
+              <div class="s-value num" id="st-disk">—</div>
+              <div class="s-bar-wrap">
+                <div class="s-bar" id="st-disk-bar"></div>
+              </div>
+            </div>
+            <div class="glass status-card">
+              <div class="s-title">
+                Network <span class="muted" id="st-net-iface"></span>
+              </div>
+              <div class="s-value num" id="st-net">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tool-pane" id="pane-battery" hidden>
+          <div class="head">
+            <div>
+              <h1>Battery</h1>
+              <div class="sub" id="st-batt-sub">—</div>
+            </div>
+          </div>
+          <div id="st-batt-empty" class="sub" hidden>
+            This Mac has no battery.
+          </div>
+          <div class="status-grid" id="st-batt-grid" hidden>
+            <div class="glass status-card">
+              <div class="s-title">
+                Charge <span class="muted" id="st-batt-state"></span>
+              </div>
+              <div class="s-value num" id="st-batt-pct">—</div>
+              <div class="s-bar-wrap">
+                <div class="s-bar" id="st-batt-bar"></div>
+              </div>
+            </div>
+            <div class="glass status-card">
+              <div class="s-title">Health</div>
+              <div class="s-value num" id="st-batt-health">—</div>
+              <div class="s-bar-wrap">
+                <div class="s-bar" id="st-batt-health-bar"></div>
+              </div>
+            </div>
+            <div class="glass status-card">
+              <div class="s-title">Cycles</div>
+              <div class="s-value num" id="st-batt-cycles">—</div>
+            </div>
+            <div class="glass status-card">
+              <div class="s-title">Temperature</div>
+              <div class="s-value num" id="st-batt-temp">—</div>
+            </div>
+          </div>
+
+          <div
+            class="glass status-card"
+            id="st-limit-card"
+            hidden
+            style="margin-top: var(--s4)"
+          >
+            <div class="s-title">Charge limit</div>
+            <div class="limit-row">
+              <input
+                type="range"
+                id="st-limit-range"
+                min="20"
+                max="100"
+                step="5"
+                value="80"
+              />
+              <input
+                type="number"
+                id="st-limit-num"
+                min="20"
+                max="100"
+                step="5"
+                value="80"
+                class="limit-num"
+              />
+              <span class="muted">%</span>
+              <button class="btn btn-primary" id="st-limit-apply">Apply</button>
+            </div>
+            <div class="sub" id="st-native-state"></div>
+            <details class="setup-guide" id="st-native-setup" hidden>
+              <summary>
+                Set up the macOS limit — one time,
+                <span id="st-setup-missing"></span>
+              </summary>
+              <p class="sub">
+                macOS keeps its own charge limit, and only Apple can set it
+                directly. Owl Cleaner can drive it for you through a Shortcut
+                you create once per level.
+              </p>
+              <ol class="sub">
+                <li>Open <b>Shortcuts</b> (⌘-Space, type "Shortcuts")</li>
+                <li><b>File → New Shortcut</b></li>
+                <li>
+                  In the action search box on the right, type
+                  <b>battery charge</b>
+                </li>
+                <li>
+                  Add <b>Set Battery Charge Limit</b> — the one with the
+                  <b>green battery</b> icon. Do <b>not</b> pick "Set Charge
+                  Limit" (that's AlDente's, and needs its Pro licence).
+                </li>
+                <li>Click the action's value and choose the percentage</li>
+                <li>
+                  Double-click the shortcut's name in the toolbar and rename it
+                  to exactly
+                  <code class="mono" id="st-setup-name"
+                    >Owl Charge Limit 80</code
+                  >
+                </li>
+                <li>Close the window — Shortcuts saves automatically</li>
+              </ol>
+              <p class="sub">
+                Repeat for each level you want to use: 80, 85, 90, 95, 100. The
+                name must match exactly — that's how Owl Cleaner finds it.
+              </p>
+            </details>
+            <div class="limit-row">
+              <label class="sub" for="st-sail">Resume charging</label>
+              <select id="st-sail" class="limit-num" style="width: auto">
+                <option value="1">1% below</option>
+                <option value="3" selected>3% below</option>
+                <option value="5">5% below</option>
+                <option value="10">10% below</option>
+              </select>
+              <span class="sub">— a wider band means fewer charge cycles.</span>
+            </div>
+            <div class="sub" id="st-limit-state">—</div>
+            <div class="limit-alert" id="st-stale" hidden>
+              <span>Charging is blocked and nothing is managing it.</span>
+              <button class="btn btn-primary" id="st-stale-fix">
+                Re-enable charging
+              </button>
+            </div>
+            <div class="limit-row" id="st-discharge-row" hidden>
+              <span class="sub" id="st-discharge-state"
+                >Above the limit — you can drain down to it.</span
+              >
+              <div class="grow"></div>
+              <button class="btn" id="st-discharge-toggle">
+                Discharge to limit
+              </button>
+            </div>
+            <div class="limit-row" style="margin-bottom: 0">
+              <span class="sub" id="st-daemon-state">—</span>
+              <div class="grow"></div>
+              <button class="btn" id="st-daemon-toggle">Install service</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tool-pane" id="pane-history" hidden>
+          <div class="head">
+            <div>
+              <h1>History</h1>
+              <div class="sub">Everything this app has removed</div>
+            </div>
+            <div class="grow"></div>
+            <button class="btn" id="history-refresh">
+              <svg class="i"><use href="#i-refresh" /></svg>Refresh
+            </button>
+          </div>
+          <div class="glass modal-list" id="history-list"></div>
+        </section>
+
+        <!-- Settings for the two native features. The panel and the overlay live in
+         the Swift binary; this pane only writes settings.json, which the app
+         watches. Everything saves on change — no Save button to forget. -->
+        <section class="tool-pane" id="pane-settings" hidden>
+          <div class="head">
+            <div>
+              <h1>Settings</h1>
+              <div class="sub">Clipboard history and break reminders</div>
+            </div>
+            <div class="grow"></div>
+            <span class="sub" id="cb-saved" hidden></span>
+          </div>
+
+          <h3>Clipboard history</h3>
+          <div class="glass status-card set-card">
+            <label class="set-row"
+              ><input type="checkbox" id="cb-enabled" />
+              <span
+                ><b>Remember what I copy</b
+                ><span class="sub"
+                  >Press <kbd>⌘⇧V</kbd> anywhere to open the history and
+                  paste.</span
+                ></span
+              ></label
+            >
+
+            <div class="set-row">
+              <label for="cb-history">History size</label>
+              <input
+                type="range"
+                id="cb-history-range"
+                min="10"
+                max="5000"
+                step="10"
+              />
+              <input
+                type="number"
+                id="cb-history"
+                min="10"
+                max="5000"
+                step="10"
+                class="limit-num"
+              />
+              <span class="muted">items</span>
+            </div>
+
+            <div class="set-row">
+              <label for="cb-page">Items per page</label>
+              <input
+                type="range"
+                id="cb-page-range"
+                min="3"
+                max="20"
+                step="1"
+              />
+              <input
+                type="number"
+                id="cb-page"
+                min="3"
+                max="20"
+                step="1"
+                class="limit-num"
+              />
+              <span class="muted">rows</span>
+            </div>
+
+            <label class="set-row"
+              ><input type="checkbox" id="cb-concealed" />
+              <span
+                ><b>Skip passwords</b
+                ><span class="sub"
+                  >Ignores anything a password manager marks as concealed.</span
+                ></span
+              ></label
+            >
+
+            <label class="set-row"
+              ><input type="checkbox" id="cb-private" />
+              <span
+                ><b>Skip private browsing</b
+                ><span class="sub"
+                  >Detects Incognito / Private windows from the window title —
+                  works for Chrome, Brave, Edge, Arc and Firefox. Safari doesn't
+                  mark its private windows at all, so exclude it below if you
+                  need that.</span
+                ></span
+              ></label
+            >
+
+            <div class="set-row" style="align-items: flex-start">
+              <label for="cb-exclude-add">Never record</label>
+              <span
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  gap: var(--s2);
+                "
+              >
+                <span class="chips" id="cb-excluded"></span>
+                <select id="cb-exclude-add" class="set-text">
+                  <option value="">Add an app…</option>
+                </select>
+              </span>
+            </div>
+
+            <label class="set-row"
+              ><input type="checkbox" id="cb-autopaste" />
+              <span
+                ><b>Paste automatically</b
+                ><span class="sub"
+                  >Needs Accessibility. Without it the item is still copied —
+                  you press ⌘V.</span
+                ></span
+              ></label
+            >
+
+            <div class="limit-alert" id="cb-ax" hidden>
+              <span
+                >Accessibility isn't granted, so Owl Cleaner can only copy — not
+                paste for you.</span
+              >
+              <button class="btn btn-primary" id="cb-ax-open">
+                Open System Settings
+              </button>
+            </div>
+
+            <div class="set-row" style="margin-bottom: 0; flex-wrap: wrap">
+              <span class="sub" id="cb-stats">—</span>
+              <div class="grow"></div>
+              <button class="btn" id="cb-export">Export…</button>
+              <button class="btn" id="cb-import">Import…</button>
+              <button class="btn" id="cb-clear">Clear history</button>
+            </div>
+          </div>
+          <p class="sub">
+            History is stored encrypted with a key in your login Keychain.
+            Export and import are passphrase-protected so the file works on
+            another Mac — also on ⌘E / ⌘I inside the clipboard panel. Pinned
+            items are never trimmed and survive Clear.
+          </p>
+
+          <div
+            class="glass cmd-card cmd-card-single"
+            id="cb-copyclip-card"
+            hidden
+          >
+            <span class="ic"
+              ><svg class="i i-lg"><use href="#i-copy" /></svg
+            ></span>
+            <span class="cmd-card-body">
+              <span class="c-title">Import from CopyClip 2</span>
+              <span class="c-desc" id="cb-copyclip-desc"
+                >Found an existing CopyClip 2 history on this Mac. Merges into
+                your history — nothing is removed or overwritten, and pins carry
+                over.</span
+              >
+            </span>
+            <button class="btn btn-primary" id="cb-copyclip">Import</button>
+          </div>
+
+          <h3>Break reminders</h3>
+          <div class="glass status-card set-card">
+            <label class="set-row"
+              ><input type="checkbox" id="br-enabled" />
+              <span
+                ><b>Remind me to take breaks</b
+                ><span class="sub"
+                  >Covers every display, above the menu bar and Dock.</span
+                ></span
+              ></label
+            >
+
+            <div class="set-row">
+              <label for="br-interval">Every</label>
+              <input
+                type="range"
+                id="br-interval-range"
+                min="1"
+                max="240"
+                step="1"
+              />
+              <input
+                type="number"
+                id="br-interval"
+                min="1"
+                max="240"
+                step="1"
+                class="limit-num"
+              />
+              <span class="muted">minutes</span>
+            </div>
+
+            <div class="set-row">
+              <label for="br-duration">Lasting</label>
+              <input
+                type="range"
+                id="br-duration-range"
+                min="5"
+                max="3600"
+                step="5"
+              />
+              <input
+                type="number"
+                id="br-duration"
+                min="5"
+                max="3600"
+                step="5"
+                class="limit-num"
+              />
+              <span class="muted">seconds</span>
+            </div>
+
+            <label class="set-row"
+              ><input type="checkbox" id="br-skippable" />
+              <span
+                ><b>Let me skip a break</b
+                ><span class="sub"
+                  >Off means no Skip button, and ⌘-Tab / ⌘-Q are blocked while
+                  the overlay is up.</span
+                ></span
+              ></label
+            >
+
+            <label class="set-row"
+              ><input type="checkbox" id="br-idle" />
+              <span
+                ><b>Skip if I'm already away</b
+                ><span class="sub"
+                  >Don't ambush you with an overlay the moment you sit back
+                  down.</span
+                ></span
+              ></label
+            >
+
+            <label class="set-row"
+              ><input type="checkbox" id="br-alldisplays" />
+              <span
+                ><b>Cover every display</b
+                ><span class="sub"
+                  >Off shows the overlay only on the screen your pointer is
+                  on.</span
+                ></span
+              ></label
+            >
+
+            <div class="set-row" style="margin-bottom: 0">
+              <label for="br-message">Message</label>
+              <input
+                type="text"
+                id="br-message"
+                maxlength="200"
+                placeholder="Leave empty for a random quote"
+                class="set-text"
+              />
+            </div>
+          </div>
+          <p class="sub">
+            A non-skippable break still can't stop Force Quit from Activity
+            Monitor, a terminal <code class="mono">kill</code>, logging out, or
+            closing the lid. It's a firm nudge, not a lock.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <footer class="selection-bar" id="selection-bar" hidden>
+      <div class="sel-info">
+        <b id="sel-count" class="num">0</b> selected ·
+        <b id="sel-size" class="num">0 B</b>
+        <span class="sel-breakdown" id="sel-breakdown"></span>
+      </div>
+      <div class="grow"></div>
+      <button class="btn btn-ghost" id="sel-clear">Clear</button>
+      <button class="btn btn-primary" id="sel-clean">
+        Clean selected<svg class="i"><use href="#i-chev" /></svg>
+      </button>
+    </footer>
+
+    <!-- One confirm dialog. The delete mode is chosen HERE, next to the consequence,
+     rather than remembered from a toolbar toggle set days ago. -->
+    <div class="modal-backdrop" id="modal" hidden>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <h2 id="modal-title">
+          Clean <span class="num" id="modal-size">—</span>
+        </h2>
+        <div class="modal-mode muted" id="modal-mode"></div>
+
+        <div class="choice">
+          <label class="opt">
+            <input type="radio" name="cleanmode" value="trash" />
+            <span
+              ><span class="ot">Move to Trash</span>
+              <span class="od"
+                >Recoverable. Space is freed when you empty the Trash.</span
+              ></span
+            >
+          </label>
+          <label class="opt rk">
+            <input type="radio" name="cleanmode" value="rm" />
+            <span
+              ><span class="ot">Delete permanently</span>
+              <span class="od"
+                >Frees <span class="num" id="modal-size2">—</span> immediately.
+                Cannot be undone.</span
+              ></span
+            >
+          </label>
+        </div>
+
+        <div class="modal-list" id="modal-list"></div>
+
+        <div class="modal-risky" id="modal-risky" hidden>
+          <div class="warn">
+            <svg class="i"><use href="#i-alert" /></svg>
+            <span>The items below can mean <b>permanent data loss</b>:</span>
+          </div>
+          <div class="modal-list" id="modal-risky-list"></div>
+          <label class="ack"
+            ><input type="checkbox" id="risky-ack" /> I understand these cannot
+            be recovered</label
+          >
+        </div>
+
+        <div class="modal-total num" id="modal-total"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="modal-cancel">Cancel</button>
+          <button class="btn btn-danger btn-hold" id="modal-confirm">
+            <span class="hold-fill" aria-hidden="true"></span
+            ><span class="hold-label">Delete</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="uninstall-modal" hidden>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="uninstall-title"
+      >
+        <h2 id="uninstall-title">
+          Uninstall <span id="uninstall-name"></span>
+        </h2>
+        <p class="muted">
+          Quits the app (if running) and removes it plus everything found under
+          Application Support, Preferences, Caches, Saved Application State,
+          Containers, HTTPStorages, WebKit, Logs, and matching Launch Agents.
+        </p>
+        <div class="modal-list" id="uninstall-list"></div>
+        <div class="modal-total num" id="uninstall-total"></div>
+        <div class="modal-risky">
+          <label class="ack"
+            ><input type="checkbox" id="uninstall-ack" /> I understand this
+            removes the app and cannot be undone</label
+          >
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="uninstall-cancel">Cancel</button>
+          <button class="btn btn-danger" id="uninstall-confirm" disabled>
+            Uninstall
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="thin-modal" hidden>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="thin-title"
+      >
+        <h2 id="thin-title">Strip unused architecture</h2>
+        <p>
+          <b id="thin-name"></b> ships <span id="thin-archs"></span> — only one
+          of those runs on this Mac. Stripping the other frees about
+          <b id="thin-savings"></b> across
+          <span id="thin-files"></span> file(s).
+        </p>
+        <div class="modal-risky">
+          <div class="warn">
+            <svg class="i"><use href="#i-alert" /></svg>
+            <span
+              >This edits the app's binaries in place. Its original code
+              signature is invalidated — the app is re-signed ad-hoc so it can
+              still launch, but auto-update mechanisms may break, and macOS may
+              still refuse to open it in some cases. Reinstalling or updating
+              the app fully undoes this.</span
+            >
+          </div>
+          <label class="ack"
+            ><input type="checkbox" id="thin-ack" /> I understand this modifies
+            the app and may require a reinstall</label
+          >
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="thin-cancel">Cancel</button>
+          <button class="btn btn-danger" id="thin-confirm" disabled>
+            Strip architecture
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
